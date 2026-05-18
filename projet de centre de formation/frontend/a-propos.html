@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A PROPOS</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #0d1e6b 0%, #5d83c3 100%);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: #ffd700;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav a:hover,
+      nav a.active {
+        color: #ffd700;
+      }
+
+      .btn-admin {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .btn-admin:hover {
+        background: white;
+        color: #667eea;
+      }
+      main {
+        margin-top: 50px;
+        margin-bottom: 50px;
+        padding: 50px;
+      }
+
+      /* Footer */
+      footer {
+        background: #0a2061;
+        color: white;
+        padding: 3rem 0 1rem;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 1rem;
+        color: #ebebeb;
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-column a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column a:hover {
+        color: #e80505;
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #555;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body class="apropos">
+    <header>
+      <div class="nav-container">
+        <a href="index.html" class="logo">CLAS</a>
+        <nav>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="cours.html">Cours</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="a-propos.html" class="active">À propos</a></li>
+          </ul>
+        </nav>
+        <button class="btn-admin" onclick="goToAdmin()">
+          <i class="fas fa-user-shield me-2"></i>Admin
+        </button>
+      </div>
+    </header>
+
+    <main class="apropos">
+      <section class="section_apropos" id="intro">
+        <h2>Qui sommes-nous ?</h2>
+        <p>
+          Notre centre de formation offre des programmes professionnels dans
+          divers domaines tels que l'informatique, le design, le marketing, et
+          bien plus encore. Depuis notre création, nous avons accompagné des
+          centaines d’apprenants vers la réussite professionnelle.
+        </p>
+      </section>
+
+      <section class="section_apropos" id="mission">
+        <h2>Notre mission</h2>
+        <p>
+          Fournir une formation de qualité accessible à tous, avec des méthodes
+          pédagogiques modernes, des formateurs qualifiés et un accompagnement
+          personnalisé.
+        </p>
+      </section>
+
+      <section class="section_apropos" id="valeurs">
+        <h2>Nos valeurs</h2>
+        <ul>
+          <li>Excellence</li>
+          <li>Innovation</li>
+          <li>Accessibilité</li>
+          <li>Accompagnement humain</li>
+        </ul>
+      </section>
+
+      <section class="section_apropos" id="engagement">
+        <h2>Pourquoi nous choisir ?</h2>
+        <p>
+          ✔️ Formateurs expérimentés<br />
+          ✔️ Cours pratiques adaptés au marché<br />
+          ✔️ Certification reconnue<br />
+          ✔️ Suivi et orientation professionnelle
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>CLAS</h3>
+          <p>
+            Découvrez un univers d'opportunités avec Centre CLAS. Nous
+            transformons votre expérience éducative grâce à notre méthode unique
+            basée sur les projets, vous permettant d'acquérir des compétences
+            pratiques.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h3>Liens Rapides</h3>
+          <ul>
+            <li><a href="#">Accueil</a></li>
+            <li><a href="/courses">Cours</a></li>
+            <li><a href="/student/register">Inscription Étudiant</a></li>
+            <li><a href="/teacher/register">Inscription Enseignant</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <ul>
+            <li>
+              <i class="fas fa-map-marker-alt me-2"></i>Route de Teniour Km 5.5
+              - Teboulbi - Sfax
+            </li>
+            <li><i class="fas fa-envelope me-2"></i>centreclas@gmail.com</li>
+            <li><i class="fas fa-phone me-2"></i>+216 56011140</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; Tous droit réservés @ 21C'Digital</p>
+      </div>
+    </footer>
+    <script>
+      function goToAdmin() {
+        window.location.href = "http://localhost:3000/admin";
+      }
+    </script>
+  </body>
+</html>

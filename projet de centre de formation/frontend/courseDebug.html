@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Image Debug</title>
+    <style>
+      .debug-info {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        padding: 10px;
+        margin: 10px 0;
+        font-family: monospace;
+        font-size: 12px;
+      }
+      .error {
+        color: #dc3545;
+      }
+      .success {
+        color: #28a745;
+      }
+      .course-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        margin: 10px 0;
+        background: white;
+      }
+      .course-image {
+        width: 200px;
+        height: 150px;
+        border: 1px solid #ccc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+        background: #f5f5f5;
+      }
+      .course-image img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Course Image Debug Tool</h1>
+    <button onclick="testImageLoading()">Test Image Loading</button>
+    <div id="debugOutput"></div>
+    <div id="coursesContainer"></div>
+
+    <script>
+      const API_BASE_URL = "http://localhost:3000/api";
+
+      async function testImageLoading() {
+        const output = document.getElementById("debugOutput");
+        output.innerHTML =
+          '<div class="debug-info">Testing image loading...</div>';
+
+        try {
+          // Test API connection
+          console.log("Testing API connection...");
+          const response = await fetch(`${API_BASE_URL}/courses`);
+
+          if (!response.ok) {
+            throw new Error(
+              `API Error: ${response.status} ${response.statusText}`
+            );
+          }
+
+          const courses = await response.json();
+          console.log("Courses loaded:", courses);
+
+          let debugHtml = `<div class="debug-info success">✓ API Connection: OK (${courses.length} courses loaded)</div>`;
+
+          // Test  course image
+          for (const course of courses) {
+            if (course.picture && course.picture !== "null") {
+              const imageUrl = `${API_BASE_URL}/images/${course.picture}`;
+              console.log(`Testing image: ${imageUrl}`);
+
+              try {
+                const imageResponse = await fetch(imageUrl);
+                if (imageResponse.ok) {
+                  debugHtml += `<div class="debug-info success">✓ Image OK: ${course.picture} (${course.name})</div>`;
+                } else {
+                  debugHtml += `<div class="debug-info error">✗ Image Error: ${course.picture} - ${imageResponse.status} ${imageResponse.statusText}</div>`;
+                }
+              } catch (error) {
+                debugHtml += `<div class="debug-info error">✗ Image Network Error: ${course.picture} - ${error.message}</div>`;
+              }
+            } else {
+              debugHtml += `<div class="debug-info">⚠ No image: ${course.name} (picture: ${course.picture})</div>`;
+            }
+          }
+
+          output.innerHTML = debugHtml;
+          renderCoursesWithDebug(courses);
+        } catch (error) {
+          console.error("Error:", error);
+          output.innerHTML = `<div class="debug-info error">✗ API Connection Failed: ${error.message}</div>`;
+        }
+      }
+
+      function renderCoursesWithDebug(courses) {
+        const container = document.getElementById("coursesContainer");
+
+        container.innerHTML = courses
+          .map(
+            (course) => `
+                <div class="course-card">
+                    <h3>${course.name}</h3>
+                    <div class="course-image">
+                        ${
+                          course.picture && course.picture !== "null"
+                            ? `<img src="${API_BASE_URL}/images/${course.picture}" 
+                                   alt="${course.name}"
+                                   onload="console.log('Image loaded:', this.src)"
+                                   onerror="console.error('Image failed:', this.src); this.style.display='none'; this.nextElementSibling.style.display='block';"
+                               >
+                               <div style="display:none; color: red;">Image failed to load</div>`
+                            : `<div style="color: #666;">No image available</div>`
+                        }
+                    </div>
+                    <p><strong>Category:</strong> ${course.category}</p>
+                    <p><strong>Price:</strong> ${course.price} DT</p>
+                    <p><strong>Picture field:</strong> ${
+                      course.picture || "null/empty"
+                    }</p>
+                    <p><strong>Expected URL:</strong> ${API_BASE_URL}/images/${
+              course.picture
+            }</p>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      
+      window.onload = testImageLoading;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion Cours - CLAS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      .sidebar {
+        min-height: 100vh;
+        background: linear-gradient(180deg, #2c3e50 0%, #3498db 100%);
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+      }
+      .sidebar .nav-link {
+        color: white;
+        padding: 15px 20px;
+        margin: 5px 10px;
+        border-radius: 10px;
+        transition: all 0.3s;
+      }
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        transform: translateX(5px);
+      }
+      .table-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+      .table th {
+        background: linear-gradient(45deg, #3498db, #2c3e50);
+        color: white;
+        border: none;
+        font-weight: 600;
+      }
+      .btn-add {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-weight: 600;
+      }
+      .btn-add:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+      }
+      .search-filter-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .course-image {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .price-badge {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 sidebar p-0">
+          <div class="p-3">
+            <h4 class="text-white text-center mb-4">
+              <i class="fas fa-graduation-cap me-2"></i>
+              CLAS
+            </h4>
+          </div>
+          <nav class="nav flex-column">
+            <a class="nav-link" href="/admin/dashboard">
+              <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+            </a>
+            <a class="nav-link" href="/admin/students">
+              <i class="fas fa-user-graduate me-2"></i>Étudiants
+            </a>
+            <a class="nav-link" href="/admin/teachers">
+              <i class="fas fa-chalkboard-teacher me-2"></i>Enseignants
+            </a>
+            <a class="nav-link active" href="/admin/courses">
+              <i class="fas fa-book me-2"></i>Cours
+            </a>
+            <hr class="text-white-50 mx-3" />
+            <a class="nav-link" href="#" onclick="logout()">
+              <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+            </a>
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10">
+          <div class="container-fluid py-4">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h2>
+                <i class="fas fa-book me-2"></i>
+                Gestion des Cours
+              </h2>
+              <button
+                class="btn btn-success btn-add"
+                data-bs-toggle="modal"
+                data-bs-target="#addCourseModal"
+              >
+                <i class="fas fa-plus me-2"></i>Nouveau Cours
+              </button>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-filter-container">
+              <div class="row">
+                <div class="col-md-8">
+                  <div class="input-group">
+                    <span class="input-group-text">
+                      <i class="fas fa-search"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="searchInput"
+                      placeholder="Rechercher par nom, catégorie ou description..."
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <!-- Additional filters can be added here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Courses Table -->
+            <div class="table-container">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Image</th>
+                      <th>Nom du Cours</th>
+                      <th>Catégorie</th>
+                      <th>Prix</th>
+                      <th>Description</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="coursesTableBody">
+                    <!-- Courses will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div class="modal fade" id="addCourseModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-plus me-2"></i>Ajouter un Cours
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addCourseForm" enctype="multipart/form-data">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Nom du cours *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="courseName"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Prix (DT) *</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    class="form-control"
+                    id="coursePrice"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Catégorie *</label>
+                  <select class="form-control" id="courseCategory" required>
+                    <option value="">Sélectionner une catégorie</option>
+                    <option value="Informatique">Informatique</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Design">Design</option>
+                    <option value="Langues">Langues</option>
+                    <option value="Sciences">Sciences</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Business">Business</option>
+                    <option value="Autre">Autre</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Image du cours</label>
+                  <input
+                    type="file"
+                    class="form-control"
+                    id="courseImage"
+                    accept="image/*"
+                  />
+                </div>
+                <div class="col-md-12 mb-3">
+                  <label class="form-label">Description *</label>
+                  <textarea
+                    class="form-control"
+                    id="courseDescription"
+                    rows="4"
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-md-12 mb-3">
+                  <img
+                    id="imagePreview"
+                    class="img-fluid d-none"
+                    style="max-height: 200px; border-radius: 8px"
+                  />
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              class="btn btn-success"
+              onclick="saveCourse()"
+            >
+              <i class="fas fa-save me-2"></i>Enregistrer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Course Modal -->
+    <div class="modal fade" id="editCourseModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-edit me-2"></i>Modifier le Cours
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="editCourseForm" enctype="multipart/form-data">
+              <input type="hidden" id="editCourseId" />
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Nom du cours</label>
+                  <input type="text" class="form-control" id="editCourseName" />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Prix (DT)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    class="form-control"
+                    id="editCoursePrice"
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Catégorie</label>
+                  <select class="form-control" id="editCourseCategory">
+                    <option value="Informatique">Informatique</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Design">Design</option>
+                    <option value="Langues">Langues</option>
+                    <option value="Sciences">Sciences</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Business">Business</option>
+                    <option value="Autre">Autre</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Image du cours</label>
+                  <input
+                    type="file"
+                    class="form-control"
+                    id="editCourseImage"
+                    accept="image/*"
+                  />
+                </div>
+                <div class="col-md-12 mb-3">
+                  <label class="form-label">Description</label>
+                  <textarea
+                    class="form-control"
+                    id="editCourseDescription"
+                    rows="4"
+                  ></textarea>
+                </div>
+                <div class="col-md-12 mb-3">
+                  <img
+                    id="editImagePreview"
+                    class="img-fluid d-none"
+                    style="max-height: 200px; border-radius: 8px"
+                  />
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="updateCourse()"
+            >
+              <i class="fas fa-save me-2"></i>Mettre à jour
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteCourseModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title text-danger">
+              <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la
+              suppression
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Êtes-vous sûr de vouloir supprimer ce cours ?</p>
+            <div class="alert alert-danger">
+              <strong id="deleteCourseName"></strong><br />
+              <small id="deleteCourseDetails"></small>
+            </div>
+            <p class="text-muted">Cette action ne peut pas être annulée.</p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              onclick="confirmDeleteCourse()"
+            >
+              <i class="fas fa-trash me-2"></i>Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE_URL = "http://localhost:3000/api";
+      let courses = [];
+      let currentCourseId = null;
+
+      document.addEventListener("DOMContentLoaded", () => {
+        checkAdminAuth();
+        loadCourses();
+
+        document
+          .getElementById("searchInput")
+          .addEventListener("input", debounce(applyFilters, 300));
+
+        // Image preview for add form
+        document
+          .getElementById("courseImage")
+          .addEventListener("change", previewImage);
+        document
+          .getElementById("editCourseImage")
+          .addEventListener("change", previewEditImage);
+      });
+
+      function checkAdminAuth() {
+        const adminAuth = localStorage.getItem("adminAuth");
+        if (!adminAuth) {
+          window.location.href = "/admin";
+          return;
+        }
+      }
+
+      async function loadCourses() {
+        try {
+          const response = await fetch(`${API_BASE_URL}/courses`);
+
+          if (response.status === 401) {
+            localStorage.removeItem("adminAuth");
+            window.location.href = "/admin";
+            return;
+          }
+
+          if (response.ok) {
+            courses = await response.json();
+            renderCourses(courses);
+          } else {
+            showAlert("Erreur lors du chargement des cours", "danger");
+          }
+        } catch (error) {
+          console.error("Error loading courses:", error);
+          showAlert("Erreur de connexion", "danger");
+        }
+      }
+
+      function renderCourses(coursesToRender) {
+        const tbody = document.getElementById("coursesTableBody");
+
+        if (coursesToRender.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="text-center py-4">
+                <i class="fas fa-book-open fa-3x text-muted mb-3"></i>
+                <p class="text-muted">Aucun cours trouvé</p>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = coursesToRender
+          .map(
+            (course) => `
+            <tr>
+              <td>${course.id}</td>
+              <td>
+                ${
+                  course.picture && course.picture !== "null"
+                    ? `<img src="http://localhost:3000/uploads/${course.picture}" class="course-image" alt="Course image" onerror="this.src=''; this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                       <i class="fas fa-image text-muted" style="display: none;"></i>`
+                    : '<i class="fas fa-image text-muted"></i>'
+                }
+              </td>
+              <td><strong>${course.name}</strong></td>
+              <td><span class="badge bg-primary">${course.category}</span></td>
+              <td><span class="price-badge">${course.price}DT</span></td>
+              <td class="text-truncate" style="max-width: 200px;" title="${
+                course.description
+              }">
+                ${course.description}
+              </td>
+              <td>
+                <button class="btn btn-sm btn-info me-1" onclick="viewCourse(${
+                  course.id
+                })" title="Voir">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-warning me-1" onclick="editCourse(${
+                  course.id
+                })" title="Modifier">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-sm btn-danger" onclick="deleteCourse(${
+                  course.id
+                }, '${course.name}')" title="Supprimer">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      function previewImage() {
+        const file = this.files[0];
+        const preview = document.getElementById("imagePreview");
+
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            preview.src = e.target.result;
+            preview.classList.remove("d-none");
+          };
+          reader.readAsDataURL(file);
+        } else {
+          preview.classList.add("d-none");
+        }
+      }
+
+      function previewEditImage() {
+        const file = this.files[0];
+        const preview = document.getElementById("editImagePreview");
+
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            preview.src = e.target.result;
+            preview.classList.remove("d-none");
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      function applyFilters() {
+        const searchTerm = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+
+        let filteredCourses = courses.filter((course) => {
+          const matchesSearch =
+            !searchTerm ||
+            course.name.toLowerCase().includes(searchTerm) ||
+            course.category.toLowerCase().includes(searchTerm) ||
+            course.description.toLowerCase().includes(searchTerm);
+
+          return matchesSearch;
+        });
+
+        renderCourses(filteredCourses);
+      }
+
+      async function saveCourse() {
+        const formData = new FormData();
+        formData.append(
+          "name",
+          document.getElementById("courseName").value.trim()
+        );
+        formData.append("price", document.getElementById("coursePrice").value);
+        formData.append(
+          "category",
+          document.getElementById("courseCategory").value
+        );
+        formData.append(
+          "description",
+          document.getElementById("courseDescription").value.trim()
+        );
+
+        const imageFile = document.getElementById("courseImage").files[0];
+        if (imageFile) {
+          formData.append("picture", imageFile);
+        }
+
+        if (
+          !formData.get("name") ||
+          !formData.get("price") ||
+          !formData.get("category") ||
+          !formData.get("description")
+        ) {
+          showAlert("Veuillez remplir tous les champs obligatoires", "warning");
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/courses`, {
+            method: "POST",
+            body: formData,
+          });
+
+          const result = await response.json();
+
+          if (response.ok) {
+            showAlert("Cours ajouté avec succès", "success");
+            bootstrap.Modal.getInstance(
+              document.getElementById("addCourseModal")
+            ).hide();
+            document.getElementById("addCourseForm").reset();
+            document.getElementById("imagePreview").classList.add("d-none");
+            await loadCourses();
+          } else {
+            showAlert(result.error || "Erreur lors de l'ajout", "danger");
+          }
+        } catch (error) {
+          console.error("Error adding course:", error);
+          showAlert("Erreur de connexion", "danger");
+        }
+      }
+
+      async function editCourse(id) {
+        try {
+          const response = await fetch(`${API_BASE_URL}/courses/${id}`);
+
+          if (response.ok) {
+            const course = await response.json();
+
+            document.getElementById("editCourseId").value = course.id;
+            document.getElementById("editCourseName").value = course.name;
+            document.getElementById("editCoursePrice").value = course.price;
+            document.getElementById("editCourseCategory").value =
+              course.category;
+            document.getElementById("editCourseDescription").value =
+              course.description;
+
+            const editImagePreview =
+              document.getElementById("editImagePreview");
+            if (course.picture && course.picture !== "null") {
+              editImagePreview.src = `http://localhost:3000/uploads/${course.picture}`;
+              editImagePreview.classList.remove("d-none");
+            } else {
+              editImagePreview.classList.add("d-none");
+            }
+
+            new bootstrap.Modal(
+              document.getElementById("editCourseModal")
+            ).show();
+          } else {
+            showAlert("Erreur lors du chargement des données", "danger");
+          }
+        } catch (error) {
+          console.error("Error loading course:", error);
+          showAlert("Erreur de connexion", "danger");
+        }
+      }
+
+      async function updateCourse() {
+        const courseId = document.getElementById("editCourseId").value;
+        const formData = new FormData();
+
+        const name = document.getElementById("editCourseName").value.trim();
+        const price = document.getElementById("editCoursePrice").value;
+        const category = document.getElementById("editCourseCategory").value;
+        const description = document
+          .getElementById("editCourseDescription")
+          .value.trim();
+
+        if (name) formData.append("name", name);
+        if (price) formData.append("price", price);
+        if (category) formData.append("category", category);
+        if (description) formData.append("description", description);
+
+        const imageFile = document.getElementById("editCourseImage").files[0];
+        if (imageFile) {
+          formData.append("picture", imageFile);
+        }
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/courses/${courseId}`, {
+            method: "PUT",
+            body: formData,
+          });
+
+          const result = await response.json();
+
+          if (response.ok) {
+            showAlert("Cours mis à jour avec succès", "success");
+            bootstrap.Modal.getInstance(
+              document.getElementById("editCourseModal")
+            ).hide();
+            await loadCourses();
+          } else {
+            showAlert(
+              result.error || "Erreur lors de la mise à jour",
+              "danger"
+            );
+          }
+        } catch (error) {
+          console.error("Error updating course:", error);
+          showAlert("Erreur de connexion", "danger");
+        }
+      }
+
+      function deleteCourse(id, name) {
+        currentCourseId = id;
+        const course = courses.find((c) => c.id === id);
+
+        document.getElementById("deleteCourseName").textContent = name;
+        document.getElementById(
+          "deleteCourseDetails"
+        ).textContent = `Catégorie: ${course.category} | Prix: ${course.price}DT`;
+
+        new bootstrap.Modal(
+          document.getElementById("deleteCourseModal")
+        ).show();
+      }
+
+      async function confirmDeleteCourse() {
+        if (!currentCourseId) return;
+
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/courses/${currentCourseId}`,
+            {
+              method: "DELETE",
+            }
+          );
+
+          const result = await response.json();
+
+          if (response.ok) {
+            showAlert("Cours supprimé avec succès", "success");
+            bootstrap.Modal.getInstance(
+              document.getElementById("deleteCourseModal")
+            ).hide();
+            await loadCourses();
+          } else {
+            showAlert(
+              result.error || "Erreur lors de la suppression",
+              "danger"
+            );
+          }
+        } catch (error) {
+          console.error("Error deleting course:", error);
+          showAlert("Erreur de connexion", "danger");
+        }
+
+        currentCourseId = null;
+      }
+
+      function viewCourse(id) {
+        const course = courses.find((c) => c.id === id);
+        if (!course) return;
+
+        let imageSection;
+        if (course.picture && course.picture !== "null") {
+          imageSection = `
+            <div class="col-12 mb-3">
+              <strong>Image:</strong><br>
+              <img src="http://localhost:3000/uploads/${course.picture}" 
+                   class="img-fluid" 
+                   style="max-height: 300px; border-radius: 8px;" 
+                   alt="Course image"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <div style="display: none; padding: 20px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                <i class="fas fa-image fa-2x text-muted"></i>
+                <p class="text-muted mt-2">Image non disponible</p>
+              </div>
+            </div>
+          `;
+        } else {
+          imageSection = `
+            <div class="col-12 mb-3">
+              <strong>Image:</strong><br>
+              <div style="padding: 20px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                <i class="fas fa-image fa-2x text-muted"></i>
+                <p class="text-muted mt-2">Aucune image disponible</p>
+              </div>
+            </div>
+          `;
+        }
+
+        const modalContent = `
+          <div class="modal fade" id="viewCourseModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">
+                    <i class="fas fa-book me-2"></i>Détails du Cours
+                  </h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <strong>Nom:</strong> ${course.name}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <strong>Prix:</strong> <span class="price-badge">${
+                        course.price
+                      }DT</span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <strong>Catégorie:</strong> <span class="badge bg-primary">${
+                        course.category
+                      }</span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <strong>ID:</strong> ${course.id}
+                    </div>
+                    <div class="col-12 mb-3">
+                      <strong>Description:</strong><br>
+                      ${course.description}
+                    </div>
+                    ${imageSection}
+                    <div class="col-12 mb-3">
+                      <strong>Date de création:</strong> ${new Date(
+                        course.createdAt || Date.now()
+                      ).toLocaleDateString("fr-FR")}
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Remove existing modal if present
+        const existingModal = document.getElementById("viewCourseModal");
+        if (existingModal) {
+          existingModal.remove();
+        }
+
+        // Add new modal to DOM
+        document.body.insertAdjacentHTML("beforeend", modalContent);
+
+        // Show modal
+        const modal = new bootstrap.Modal(
+          document.getElementById("viewCourseModal")
+        );
+        modal.show();
+
+        // Clean up modal when hidden
+        const modalElement = document.getElementById("viewCourseModal");
+        modalElement.addEventListener("hidden.bs.modal", () => {
+          modalElement.remove();
+        });
+      }
+
+      function showAlert(message, type) {
+        document
+          .querySelectorAll(".alert.position-fixed")
+          .forEach((alert) => alert.remove());
+
+        const alertDiv = document.createElement("div");
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+        alertDiv.style.top = "20px";
+        alertDiv.style.right = "20px";
+        alertDiv.style.zIndex = "9999";
+        alertDiv.style.maxWidth = "400px";
+        alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+
+        document.body.appendChild(alertDiv);
+
+        setTimeout(() => {
+          if (alertDiv && alertDiv.parentNode) {
+            alertDiv.remove();
+          }
+        }, 5000);
+      }
+
+      function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+        };
+      }
+
+      async function logout() {
+        try {
+          await fetch(`${API_BASE_URL}/admin/logout`, {
+            method: "POST",
+          });
+        } catch (error) {
+          console.error("Logout error:", error);
+        } finally {
+          localStorage.removeItem("adminAuth");
+          window.location.href = "/admin";
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>CONTACT</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #0d1e6b 0%, #5d83c3 100%);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: #ffd700;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav a:hover,
+      nav a.active {
+        color: #ffd700;
+      }
+
+      .btn-admin {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .btn-admin:hover {
+        background: white;
+        color: #2446dc;
+      }
+      main {
+        margin-top: 100px;
+      }
+      .contact-form {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 60px;
+      }
+
+      label {
+        display: block;
+        margin-top: 20px;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        margin-top: 20px;
+        background-color: #007bff;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+      .location {
+        width: 80%;
+        margin: auto;
+        padding: 80px;
+      }
+      .location iframe {
+        width: 100%;
+      }
+      .contactUs {
+        width: 80%;
+        margin: auto;
+      }
+      .contact-col {
+        flex-basis: 48%;
+        margin-bottom: 30px;
+      }
+      .contact-col div {
+        display: flex;
+        align-items: center;
+        margin-bottom: 40px;
+        margin-top: 40px;
+      }
+      .contact-col div .fa {
+        font-size: 28px;
+        color: #007bff;
+        margin: 10px;
+        margin-right: 30px;
+      }
+      .contact-col div p {
+        padding: 0;
+        color: #555;
+      }
+      .contact-col div h5 {
+        font-size: 20px;
+        margin-bottom: 5px;
+        color: black;
+        font-weight: 400;
+      }
+
+      footer {
+        background: #0a2061;
+        color: white;
+        padding: 3rem 0 1rem;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 1rem;
+        color: #ebebeb;
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-column a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column a:hover {
+        color: #e80505;
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #555;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- En-tête -->
+    <header>
+      <div class="nav-container">
+        <a href="index.html" class="logo">CLAS</a>
+        <nav>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="cours.html">Cours</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </nav>
+        <button class="btn-admin" onclick="goToAdmin()">
+          <i class="fas fa-user-shield me-2"></i>Admin
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="location">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5939.177337241333!2d10.74014853491821!3d34.78612461726072!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1301d361c5cd7241%3A0xa04bb43309fc6aba!2sCentre%20CLAS!5e1!3m2!1sfr!2stn!4v1753184892766!5m2!1sfr!2stn"
+          width="600"
+          height="450"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </section>
+      <section class="contactUs">
+        <div class="row">
+          <div class="contact-col">
+            <div>
+              <i class="fa fa-home"></i>
+              <span>
+                <h5>Route de Teniour Km 5.5 - Teboulbi</h5>
+                <p>Sfax,Tunisie</p>
+              </span>
+            </div>
+
+            <div>
+              <i class="fa fa-envelope"></i>
+              <span>
+                <h5>centreclas@gmail.com</h5>
+                <p>Email Us</p>
+              </span>
+            </div>
+
+            <div>
+              <i class="fa fa-phone"></i>
+              <span>
+                <h5>+216 56011140</h5>
+                <p>Call Us</p>
+              </span>
+            </div>
+          </div>
+          <div class="contact-col">
+            <form action="#" method="post">
+              <label for="name">Nom complet :</label>
+              <input type="text" id="name" name="name" required />
+
+              <label for="email">Email :</label>
+              <input type="email" id="email" name="email" required />
+
+              <label for="subject">Sujet :</label>
+              <input type="text" id="subject" name="subject" required />
+
+              <label for="message">Message :</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                required
+              ></textarea>
+
+              <button type="submit_contact">Envoyer</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>CLAS</h3>
+          <p>
+            Découvrez un univers d'opportunités avec Centre CLAS. Nous
+            transformons votre expérience éducative grâce à notre méthode unique
+            basée sur les projets, vous permettant d'acquérir des compétences
+            pratiques.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h3>Liens Rapides</h3>
+          <ul>
+            <li><a href="#">Accueil</a></li>
+            <li><a href="cours.html">Cours</a></li>
+            <li><a href="/student/register">Inscription Étudiant</a></li>
+            <li><a href="/teacher/register">Inscription Enseignant</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <ul>
+            <li>
+              <i class="fas fa-map-marker-alt me-2"></i>Route de Teniour Km 5.5
+              - Teboulbi - Sfax
+            </li>
+            <li><i class="fas fa-envelope me-2"></i>centreclas@gmail.com</li>
+            <li><i class="fas fa-phone me-2"></i>+216 56011140</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; Tous droit réservés @ 21C'Digital</p>
+      </div>
+    </footer>
+    <script>
+      function goToAdmin() {
+        window.location.href = "http://localhost:3000/admin";
+      }
+    </script>
+  </body>
+</html>

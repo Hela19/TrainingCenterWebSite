@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion Enseignants - CLAS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      .sidebar {
+        min-height: 100vh;
+        background: linear-gradient(180deg, #2c3e50 0%, #3498db 100%);
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+      }
+      .sidebar .nav-link {
+        color: white;
+        padding: 15px 20px;
+        margin: 5px 10px;
+        border-radius: 10px;
+        transition: all 0.3s;
+      }
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        transform: translateX(5px);
+      }
+      .table-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+      .table th {
+        background: linear-gradient(45deg, #3498db, #2c3e50);
+        color: white;
+        border: none;
+        font-weight: 600;
+      }
+      .btn-add {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-weight: 600;
+      }
+      .btn-add:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+      }
+      .status-badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .status-active {
+        background-color: #d4edda;
+        color: #155724;
+      }
+      .status-inactive {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+      .status-on_leave {
+        background-color: #fff3cd;
+        color: #856404;
+      }
+      .search-filter-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 sidebar p-0">
+          <div class="p-3">
+            <h4 class="text-white text-center mb-4">
+              <i class="fas fa-graduation-cap me-2"></i>
+              CLAS
+            </h4>
+          </div>
+          <nav class="nav flex-column">
+            <a class="nav-link" href="/admin/dashboard">
+              <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+            </a>
+            <a class="nav-link" href="/admin/students">
+              <i class="fas fa-user-graduate me-2"></i>Étudiants
+            </a>
+            <a class="nav-link active" href="/admin/teachers">
+              <i class="fas fa-chalkboard-teacher me-2"></i>Enseignants
+            </a>
+            <a class="nav-link" href="/admin/courses">
+              <i class="fas fa-book me-2"></i>Cours
+            </a>
+            <hr class="text-white-50 mx-3" />
+            <a class="nav-link" href="#" onclick="logout()">
+              <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+            </a>
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10">
+          <div class="container-fluid py-4">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h2>
+                <i class="fas fa-chalkboard-teacher me-2"></i>
+                Gestion des Enseignants
+              </h2>
+              <button
+                class="btn btn-success btn-add"
+                data-bs-toggle="modal"
+                data-bs-target="#addTeacherModal"
+              >
+                <i class="fas fa-plus me-2"></i>Nouvel Enseignant
+              </button>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-filter-container">
+              <div class="row">
+                <div class="col-md-8">
+                  <div class="input-group">
+                    <span class="input-group-text">
+                      <i class="fas fa-search"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="searchInput"
+                      placeholder="Rechercher par nom, email ou statut professionnel..."
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4"></div>
+              </div>
+            </div>
+
+            <!-- Teachers Table -->
+            <div class="table-container">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Nom</th>
+                      <th>Email</th>
+                      <th>Téléphone</th>
+                      <th>Statut Professionnel</th>
+                      <th>Date de Naissance</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="teachersTableBody">
+                    <!-- Teachers will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Teacher Modal -->
+    <div class="modal fade" id="addTeacherModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-user-plus me-2"></i>Ajouter un Enseignant
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addTeacherForm">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Nom complet *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="teacherName"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Date de naissance *</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="teacherDateOfBirth"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Téléphone *</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="teacherPhone"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email *</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="teacherEmail"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Mot de passe *</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="teacherPassword"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Statut professionnel *</label>
+                  <select
+                    class="form-select"
+                    id="teacherProfessionalStatus"
+                    required
+                  >
+                    <option value="">Sélectionner un statut</option>
+                    <option value="Professeur certifié">
+                      Professeur certifié
+                    </option>
+                    <option value="Professeur agrégé">Professeur agrégé</option>
+                    <option value="Maître de conférences">
+                      Maître de conférences
+                    </option>
+                    <option value="Professeur des universités">
+                      Professeur des universités
+                    </option>
+                    <option value="Formateur professionnel">
+                      Formateur professionnel
+                    </option>
+                    <option value="Expert industrie">Expert industrie</option>
+                    <option value="Autre">Autre</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              class="btn btn-success"
+              onclick="saveTeacher()"
+            >
+              <i class="fas fa-save me-2"></i>Enregistrer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Teacher Modal -->
+    <div class="modal fade" id="editTeacherModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-user-edit me-2"></i>Modifier l'Enseignant
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="editTeacherForm">
+              <input type="hidden" id="editTeacherId" />
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Nom complet</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="editTeacherName"
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Date de naissance</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="editTeacherDateOfBirth"
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Téléphone</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="editTeacherPhone"
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="editTeacherEmail"
+                  />
+                </div>
+                <div class="col-md-12 mb-3">
+                  <label class="form-label">Statut professionnel</label>
+                  <select
+                    class="form-select"
+                    id="editTeacherProfessionalStatus"
+                  >
+                    <option value="Professeur certifié">
+                      Professeur certifié
+                    </option>
+                    <option value="Professeur agrégé">Professeur agrégé</option>
+                    <option value="Maître de conférences">
+                      Maître de conférences
+                    </option>
+                    <option value="Professeur des universités">
+                      Professeur des universités
+                    </option>
+                    <option value="Formateur professionnel">
+                      Formateur professionnel
+                    </option>
+                    <option value="Expert industrie">Expert industrie</option>
+                    <option value="Autre">Autre</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="updateTeacher()"
+            >
+              <i class="fas fa-save me-2"></i>Mettre à jour
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteTeacherModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title text-danger">
+              <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la
+              suppression
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Êtes-vous sûr de vouloir supprimer cet enseignant ?</p>
+            <div class="alert alert-danger">
+              <strong id="deleteTeacherName"></strong><br />
+              <small id="deleteTeacherDetails"></small>
+            </div>
+            <p class="text-muted">Cette action ne peut pas être annulée.</p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              onclick="confirmDeleteTeacher()"
+            >
+              <i class="fas fa-trash me-2"></i>Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE_URL = "http://localhost:3000/api";
+      let teachers = [];
+      let currentTeacherId = null;
+
+      document.addEventListener("DOMContentLoaded", () => {
+        checkAdminAuth();
+        loadTeachers();
+
+        // Setup event listeners
+        document
+          .getElementById("searchInput")
+          .addEventListener("input", debounce(applyFilters, 300));
+      });
+
+      function checkAdminAuth() {
+        const adminAuth = localStorage.getItem("adminAuth");
+        if (!adminAuth) {
+          window.location.href = "/admin";
+          return;
+        }
+      }
+
+      async function loadTeachers() {
+        try {
+          const response = await fetch(`${API_BASE_URL}/teachers`);
+
+          if (response.status === 401) {
+            localStorage.removeItem("adminAuth");
+            window.location.href = "/admin";
+            return;
+          }
+
+          if (response.ok) {
+            teachers = await response.json();
+            renderTeachers(teachers);
+          } else {
+            showAlert("Erreur lors du chargement des enseignants", "danger");
+          }
+        } catch (error) {
+          console.error("Error loading teachers:", error);
+          showAlert("Erreur de connexion", "danger");
+        }
+      }
+
+      function renderTeachers(teachersToRender) {
+        const tbody = document.getElementById("teachersTableBody");
+
+        if (teachersToRender.length === 0) {
+          tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            <i class="fas fa-user-slash fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Aucun enseignant trouvé</p>
+                        </td>
+                    </tr>
+                `;
+          return;
+        }
+
+        tbody.innerHTML = teachersToRender
+          .map(
+            (teacher) => `
+                    <tr>
+                        <td>${teacher.id}</td>
+                        <td>${teacher.name}</td>
+                        <td>${teacher.email}</td>
+                        <td>${teacher.phoneNumber}</td>
+                        <td>${teacher.professionalStatus}</td>
+                        <td>${
+                          teacher.dateOfBirth
+                            ? new Date(teacher.dateOfBirth).toLocaleDateString(
+                                "fr-FR"
+                              )
+                            : "-"
+                        }</td>
+                        <td>
+                            <button class="btn btn-sm btn-info me-1" onclick="viewTeacher(${
+                              teacher.id
+                            })" title="Voir">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-warning me-1" onclick="editTeacher(${
+                              teacher.id
+                            })" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteTeacher(${
+                              teacher.id
+                            }, '${teacher.name}')" title="Supprimer">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `
+          )
+          .join("");
+      }
+
+      function applyFilters() {
+        const searchTerm = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+
+        let filteredTeachers = teachers.filter((teacher) => {
+          const matchesSearch =
+            !searchTerm ||
+            teacher.name.toLowerCase().includes(searchTerm) ||
+            teacher.email.toLowerCase().includes(searchTerm) ||
+            teacher.professionalStatus.toLowerCase().includes(searchTerm);
+
+          return matchesSearch;
+        });
+
+        renderTeachers(filteredTeachers);
+      }
+
+      async function saveTeacher() {
+        const teacherData = {
+          name: document.getElementById("teacherName").value.trim(),
+          dateOfBirth: document.getElementById("teacherDateOfBirth").value,
+          phoneNumber: document.getElementById("teacherPhone").value.trim(),
+          email: document.getElementById("teacherEmail").value.trim(),
+          password: document.getElementById("teacherPassword").value,
+          professionalStatus: document.getElementById(
+            "teacherProfessionalStatus"
+          ).value,
+        };
+
+        // Validation
+        if (
+          !teacherData.name ||
+          !teacherData.dateOfBirth ||
+          !teacherData.phoneNumber ||
+          !teacherData.email ||
+          !teacherData.password ||
+          !teacherData.professionalStatus
+        ) {
+          showAlert("Veuillez remplir tous les champs obligatoires", "warning");
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/teachers`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(teacherData),
+          });
+
+          const result = await response.json();
+
+          if (response.ok) {
+            showAlert("Enseignant ajouté avec succès", "success");
+            bootstrap.Modal.getInstance(
+              document.getElementById("addTeacherModal")
+            ).hide();
+            document.getElementById("addTeacherForm").reset();
+            await loadTeachers();
+          } else {
+            showAlert(result.error || "Erreur lors de l'ajout", "danger");
+          }
+        } catch (error) {
+          console.error("Error adding teacher:", error);
+          showAlert("Erreur de connexion", "danger");
+        }
+      }
+
+      async function editTeacher(id) {
+        try {
+          const response = await fetch(`${API_BASE_URL}/teachers/${id}`);
+
+          if (response.ok) {
+            const teacher = await response.json();
+
+            // Populate edit form
+            document.getElementById("editTeacherId").value = teacher.id;
+            document.getElementById("editTeacherName").value = teacher.name;
+            document.getElementById("editTeacherDateOfBirth").value =
+              teacher.dateOfBirth ? teacher.dateOfBirth.split("T")[0] : "";
+            document.getElementById("editTeacherPhone").value =
+              teacher.phoneNumber;
+            document.getElementById("editTeacherEmail").value = teacher.email;
+            document.getElementById("editTeacherProfessionalStatus").value =
+              teacher.professionalStatus;
+
+            new bootstrap.Modal(
+              document.getElementById("editTeacherModal")
+            ).show();
+          } else {
+            showAlert("Erreur lors du chargement des données", "danger");
+          }
+        } catch (error) {
+          console.error("Error loading teacher:", error);
+          showAlert("Erreur de connexion", "danger");
+        }
+      }
+
+      async function updateTeacher() {
+        const teacherId = document.getElementById("editTeacherId").value;
+        const updateData = {
+          name: document.getElementById("editTeacherName").value.trim(),
+          dateOfBirth: document.getElementById("editTeacherDateOfBirth").value,
+          phoneNumber: document.getElementById("editTeacherPhone").value.trim(),
+          email: document.getElementById("editTeacherEmail").value.trim(),
+          professionalStatus: document.getElementById(
+            "editTeacherProfessionalStatus"
+          ).value,
+        };
+
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/teachers/${teacherId}`,
+            {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(updateData),
+            }
+          );
+
+          const result = await response.json();
+
+          if (response.ok) {
+            showAlert("Enseignant mis à jour avec succès", "success");
+            bootstrap.Modal.getInstance(
+              document.getElementById("editTeacherModal")
+            ).hide();
+            await loadTeachers();
+          } else {
+            showAlert(
+              result.error || "Erreur lors de la mise à jour",
+              "danger"
+            );
+          }
+        } catch (error) {
+          console.error("Error updating teacher:", error);
+          showAlert("Erreur de connexion", "danger");
+        }
+      }
+
+      function deleteTeacher(id, name) {
+        currentTeacherId = id;
+        const teacher = teachers.find((t) => t.id === id);
+
+        document.getElementById("deleteTeacherName").textContent = name;
+        document.getElementById(
+          "deleteTeacherDetails"
+        ).textContent = `Email: ${teacher.email} | Statut: ${teacher.professionalStatus}`;
+
+        new bootstrap.Modal(
+          document.getElementById("deleteTeacherModal")
+        ).show();
+      }
+
+      async function confirmDeleteTeacher() {
+        if (!currentTeacherId) return;
+
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/teachers/${currentTeacherId}`,
+            {
+              method: "DELETE",
+            }
+          );
+
+          const result = await response.json();
+
+          if (response.ok) {
+            showAlert("Enseignant supprimé avec succès", "success");
+            bootstrap.Modal.getInstance(
+              document.getElementById("deleteTeacherModal")
+            ).hide();
+            await loadTeachers();
+          } else {
+            showAlert(
+              result.error || "Erreur lors de la suppression",
+              "danger"
+            );
+          }
+        } catch (error) {
+          console.error("Error deleting teacher:", error);
+          showAlert("Erreur de connexion", "danger");
+        }
+
+        currentTeacherId = null;
+      }
+
+      function viewTeacher(id) {
+        const teacher = teachers.find((t) => t.id === id);
+        if (!teacher) return;
+
+        const modalContent = `
+                <div class="modal fade" id="viewTeacherModal" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">
+                                    <i class="fas fa-user me-2"></i>Détails de l'Enseignant
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <strong>Nom:</strong> ${teacher.name}
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>Email:</strong> ${teacher.email}
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>Téléphone:</strong> ${
+                                          teacher.phoneNumber
+                                        }
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>Date de naissance:</strong> ${
+                                          teacher.dateOfBirth
+                                            ? new Date(
+                                                teacher.dateOfBirth
+                                              ).toLocaleDateString("fr-FR")
+                                            : "Non renseigné"
+                                        }
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <strong>Statut professionnel:</strong> ${
+                                          teacher.professionalStatus
+                                        }
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <strong>Date d'inscription:</strong> ${new Date(
+                                          teacher.createdAt
+                                        ).toLocaleDateString("fr-FR")}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        
+        const existingModal = document.getElementById("viewTeacherModal");
+        if (existingModal) {
+          existingModal.remove();
+        }
+
+        // Add new modal to body
+        document.body.insertAdjacentHTML("beforeend", modalContent);
+        new bootstrap.Modal(document.getElementById("viewTeacherModal")).show();
+
+        // Clean up modal after hide
+        const modal = document.getElementById("viewTeacherModal");
+        modal.addEventListener("hidden.bs.modal", () => {
+          modal.remove();
+        });
+      }
+
+      function showAlert(message, type) {
+        // Remove existing alerts
+        document
+          .querySelectorAll(".alert.position-fixed")
+          .forEach((alert) => alert.remove());
+
+        const alertDiv = document.createElement("div");
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+        alertDiv.style.top = "20px";
+        alertDiv.style.right = "20px";
+        alertDiv.style.zIndex = "9999";
+        alertDiv.style.maxWidth = "400px";
+        alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+
+        document.body.appendChild(alertDiv);
+
+        setTimeout(() => {
+          if (alertDiv && alertDiv.parentNode) {
+            alertDiv.remove();
+          }
+        }, 5000);
+      }
+
+      function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+        };
+      }
+
+      async function logout() {
+        try {
+          await fetch(`${API_BASE_URL}/admin/logout`, {
+            method: "POST",
+          });
+        } catch (error) {
+          console.error("Logout error:", error);
+        } finally {
+          localStorage.removeItem("adminAuth");
+          window.location.href = "/admin";
+        }
+      }
+    </script>
+  </body>
+</html>

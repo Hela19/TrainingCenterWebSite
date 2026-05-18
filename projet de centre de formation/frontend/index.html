@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CLAS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #0d1e6b 0%, #5d83c3 100%);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: #ffd700;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav a:hover,
+      nav a.active {
+        color: #ffd700;
+      }
+
+      .btn-admin {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .btn-admin:hover {
+        background: white;
+        color: #667eea;
+      }
+
+      /* Main Content */
+      main {
+        margin-top: 120px;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(135deg, #001a70 0%, #262d87 100%);
+        color: white;
+        padding: 5rem 0;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        font-weight: bold;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-hero {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+      }
+
+      .btn-student {
+        background: #28a745;
+        color: white;
+      }
+
+      .btn-student:hover {
+        background: #218838;
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .btn-teacher {
+        background: #17a2b8;
+        color: white;
+      }
+
+      .btn-teacher:hover {
+        background: #138496;
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .btn-courses {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+
+      .btn-courses:hover {
+        background: white;
+        color: #667eea;
+        transform: translateY(-2px);
+      }
+
+      /* Features Section */
+      .features {
+        padding: 5rem 0;
+        background: #f8f9fa;
+      }
+
+      .features h2 {
+        text-align: center;
+        margin-bottom: 3rem;
+        font-size: 2.5rem;
+        color: #333;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .feature-card i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .feature-card h3 {
+        margin-bottom: 1rem;
+        color: #333;
+      }
+
+      /* Stats Section */
+      .stats {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 3rem 0;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        text-align: center;
+      }
+
+      .stat-item h3 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Footer */
+      footer {
+        background: #0a2061;
+        color: white;
+        padding: 3rem 0 1rem;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 1rem;
+        color: #ebebeb;
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-column a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column a:hover {
+        color: #e80505;
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #555;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- En-tête -->
+    <header>
+      <div class="nav-container">
+        <a href="index.html" class="logo">CLAS</a>
+        <nav>
+          <ul>
+            <li><a href="index.htmlf" class="active">Accueil</a></li>
+            <li><a href="cours.html">Cours</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </nav>
+        <button class="btn-admin" onclick="goToAdmin()">
+          <i class="fas fa-user-shield me-2"></i>Admin
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <h1>Bienvenue chez CLAS</h1>
+          <p>Centre de formation professionnelle de haute qualité</p>
+          <div class="hero-buttons">
+            <a href="./registration-student.html" class="btn-hero btn-student">
+              <i class="fas fa-user-graduate me-2"></i>Inscription Étudiant
+            </a>
+            <a href="./registration-teacher.html" class="btn-hero btn-teacher">
+              <i class="fas fa-chalkboard-teacher me-2"></i>Inscription
+              Enseignant
+            </a>
+            <a
+              href="http://localhost:3000/courses"
+              class="btn-hero btn-courses"
+            >
+              <i class="fas fa-book me-2"></i>Voir les Cours
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features">
+        <h2>Nos Avantages</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Formation de Qualité</h3>
+            <p>
+              Des programmes de formation adaptés aux besoins du marché avec des
+              enseignants qualifiés.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-laptop"></i>
+            <h3>Apprentissage Digital</h3>
+            <p>
+              Plateforme d'apprentissage moderne avec des outils interactifs et
+              du contenu multimédia.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-certificate"></i>
+            <h3>Certification Reconnue</h3>
+            <p>
+              Obtenez des certifications reconnues par l'industrie pour booster
+              votre carrière.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-users"></i>
+            <h3>Communauté Active</h3>
+            <p>
+              Rejoignez une communauté d'apprenants et d'experts pour échanger
+              et progresser ensemble.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-clock"></i>
+            <h3>Apprentissage Flexible</h3>
+            <p>
+              Apprenez à votre rythme avec des horaires flexibles adaptés à
+              votre emploi du temps.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-headset"></i>
+            <h3>Support 24/7</h3>
+            <p>
+              Bénéficiez d'un support technique et pédagogique disponible à tout
+              moment.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3 id="studentCount">0</h3>
+            <p>Étudiants Inscrits</p>
+          </div>
+          <div class="stat-item">
+            <h3 id="teacherCount">0</h3>
+            <p>Enseignants Experts</p>
+          </div>
+          <div class="stat-item">
+            <h3 id="courseCount">0</h3>
+            <p>Cours Disponibles</p>
+          </div>
+          <div class="stat-item">
+            <h3>95%</h3>
+            <p>Taux de Satisfaction</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>CLAS</h3>
+          <p>
+            Découvrez un univers d'opportunités avec Centre CLAS. Nous
+            transformons votre expérience éducative grâce à notre méthode unique
+            basée sur les projets, vous permettant d'acquérir des compétences
+            pratiques.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h3>Liens Rapides</h3>
+          <ul>
+            <li><a href="#">Accueil</a></li>
+            <li><a href="/courses">Cours</a></li>
+            <li><a href="/student/register">Inscription Étudiant</a></li>
+            <li><a href="/teacher/register">Inscription Enseignant</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <ul>
+            <li>
+              <i class="fas fa-map-marker-alt me-2"></i>Route de Teniour Km 5.5
+              - Teboulbi - Sfax
+            </li>
+            <li><i class="fas fa-envelope me-2"></i>centreclas@gmail.com</li>
+            <li><i class="fas fa-phone me-2"></i>+216 56011140</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; Tous droit réservés @ 21C'Digital</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE_URL = "http://localhost:3000/api";
+
+      // Load statistics on page load
+      document.addEventListener("DOMContentLoaded", loadStats);
+
+      async function loadStats() {
+        try {
+          // Load students count
+          const studentsResponse = await fetch(`${API_BASE_URL}/students`);
+          if (studentsResponse.ok) {
+            const students = await studentsResponse.json();
+            animateCounter("studentCount", students.length);
+          }
+
+          // Load teachers count
+          const teachersResponse = await fetch(`${API_BASE_URL}/teachers`);
+          if (teachersResponse.ok) {
+            const teachers = await teachersResponse.json();
+            animateCounter("teacherCount", teachers.length);
+          }
+
+          // Load courses count
+          const coursesResponse = await fetch(`${API_BASE_URL}/courses`);
+          if (coursesResponse.ok) {
+            const courses = await coursesResponse.json();
+            animateCounter("courseCount", courses.length);
+          }
+        } catch (error) {
+          console.error("Error loading stats:", error);
+
+          document.getElementById("studentCount").textContent = "150+";
+          document.getElementById("teacherCount").textContent = "25+";
+          document.getElementById("courseCount").textContent = "50+";
+        }
+      }
+
+      function animateCounter(elementId, targetValue) {
+        const element = document.getElementById(elementId);
+        const duration = 2000;
+        const start = 0;
+        const increment = targetValue / (duration / 16);
+        let current = start;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= targetValue) {
+            current = targetValue;
+            clearInterval(timer);
+          }
+          element.textContent = Math.floor(current);
+        }, 16);
+      }
+
+      function goToAdmin() {
+        window.location.href = "http://localhost:3000/admin";
+      }
+
+      //  scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

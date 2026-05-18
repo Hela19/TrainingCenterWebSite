@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin - CLAS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      .sidebar {
+        min-height: 100vh;
+        background: linear-gradient(180deg, #2c3e50 0%, #3498db 100%);
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+      }
+      .sidebar .nav-link {
+        color: white;
+        padding: 15px 20px;
+        margin: 5px 10px;
+        border-radius: 10px;
+        transition: all 0.3s;
+      }
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        transform: translateX(5px);
+      }
+      .stats-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+        border: none;
+        position: relative;
+        overflow: hidden;
+      }
+      .stats-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(45deg, #3498db, #2c3e50);
+      }
+      .stats-card:hover {
+        transform: translateY(-5px);
+      }
+      .stats-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+      .navbar-brand {
+        font-weight: bold;
+        background: linear-gradient(45deg, #3498db, #2c3e50);
+        color: #e3f2fd;
+      }
+      .quick-action-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: all 0.3s;
+        border: none;
+        text-decoration: none;
+        color: inherit;
+        position: relative;
+        overflow: hidden;
+      }
+      .quick-action-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          45deg,
+          var(--accent-color, #3498db),
+          transparent
+        );
+      }
+      .quick-action-card:hover {
+        transform: translateY(-5px);
+        color: inherit;
+        text-decoration: none;
+      }
+      .recent-activity {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      .activity-item {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #eee;
+      }
+      .activity-item:last-child {
+        border-bottom: none;
+      }
+      .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        font-size: 0.9rem;
+      }
+      .progress-ring {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto;
+      }
+      .progress-ring svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+      .progress-ring circle {
+        fill: none;
+        stroke-width: 8;
+      }
+      .progress-bg {
+        stroke: #e9ecef;
+      }
+      .progress-bar {
+        stroke-linecap: round;
+        transition: stroke-dashoffset 0.5s ease;
+      }
+      .chart-container {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        height: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 sidebar p-0">
+          <div class="p-3">
+            <h4 class="text-white text-center mb-4">
+              <i class="fas fa-graduation-cap me-2"></i>
+              CLAS
+            </h4>
+          </div>
+          <nav class="nav flex-column">
+            <a class="nav-link active" href="/admin/dashboard">
+              <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+            </a>
+            <a class="nav-link" href="/admin/students">
+              <i class="fas fa-user-graduate me-2"></i>Étudiants
+            </a>
+            <a class="nav-link" href="/admin/teachers">
+              <i class="fas fa-chalkboard-teacher me-2"></i>Enseignants
+            </a>
+            <a class="nav-link" href="/admin/courses">
+              <i class="fas fa-book me-2"></i>Cours
+            </a>
+            <hr class="text-white-50 mx-3" />
+            <a class="nav-link" href="#" onclick="logout()">
+              <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+            </a>
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10">
+          <!-- Top Navbar -->
+          <nav
+            class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4"
+          >
+            <div class="container-fluid">
+              <span class="navbar-brand mb-0 h1">Dashboard Admin</span>
+              <div class="navbar-nav ms-auto">
+                <span class="nav-link">
+                  <i class="fas fa-user-circle me-2"></i>
+                  <span id="adminName">Admin</span>
+                </span>
+              </div>
+            </div>
+          </nav>
+
+          <!-- Dashboard Content -->
+          <div class="container-fluid">
+            <!-- Welcome Section -->
+            <div class="row mb-4">
+              <div class="col-12">
+                <div
+                  class="alert alert-info border-0"
+                  style="
+                    background: linear-gradient(45deg, #e3f2fd, #bbdefb);
+                    border-radius: 15px;
+                  "
+                >
+                  <h4 class="alert-heading">
+                    <i class="fas fa-hand-wave me-2"></i>Bienvenue dans votre
+                    dashboard !
+                  </h4>
+                  <p class="mb-0">
+                    Gérez efficacement votre plateforme d'apprentissage en
+                    ligne.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row mb-4">
+              <div class="col-md-3 mb-3">
+                <div class="stats-card text-center">
+                  <div class="stats-number text-primary" id="totalStudents">
+                    0
+                  </div>
+                  <h6 class="text-muted">Total Étudiants</h6>
+                  <div class="mt-2">
+                    <small class="text-success" id="activeStudents"
+                      >0 actifs</small
+                    >
+                    |
+                    <small class="text-warning" id="pendingStudents"
+                      >0 en attente</small
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mb-3">
+                <div class="stats-card text-center">
+                  <div class="stats-number text-success" id="totalTeachers">
+                    0
+                  </div>
+                  <h6 class="text-muted">Total Enseignants</h6>
+                  <small class="text-muted">Enseignants inscrits</small>
+                </div>
+              </div>
+              <div class="col-md-3 mb-3">
+                <div class="stats-card text-center">
+                  <div class="stats-number text-info" id="totalCourses">0</div>
+                  <h6 class="text-muted">Total Cours</h6>
+                  <small class="text-muted">Cours disponibles</small>
+                </div>
+              </div>
+              <div class="col-md-3 mb-3">
+                <div class="stats-card text-center">
+                  <div class="stats-number text-warning" id="inactiveStudents">
+                    0
+                  </div>
+                  <h6 class="text-muted">Étudiants Inactifs</h6>
+                  <small class="text-muted">Nécessitent attention</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="row mb-4">
+              <div class="col-12">
+                <h5 class="mb-3">
+                  <i class="fas fa-bolt me-2"></i>Actions Rapides
+                </h5>
+              </div>
+              <div class="col-md-3 mb-3">
+                <a
+                  href="/admin/students"
+                  class="quick-action-card d-block"
+                  style="--accent-color: #28a745"
+                >
+                  <i class="fas fa-user-plus fa-3x text-primary mb-3"></i>
+                  <h6>Gérer Étudiants</h6>
+                  <p class="text-muted small">
+                    Ajouter, modifier ou supprimer des étudiants
+                  </p>
+                </a>
+              </div>
+              <div class="col-md-3 mb-3">
+                <a
+                  href="/admin/teachers"
+                  class="quick-action-card d-block"
+                  style="--accent-color: #17a2b8"
+                >
+                  <i
+                    class="fas fa-chalkboard-teacher fa-3x text-success mb-3"
+                  ></i>
+                  <h6>Gérer Enseignants</h6>
+                  <p class="text-muted small">
+                    Ajouter, modifier ou supprimer des enseignants
+                  </p>
+                </a>
+              </div>
+              <div class="col-md-3 mb-3">
+                <a
+                  href="/admin/courses"
+                  class="quick-action-card d-block"
+                  style="--accent-color: #ffc107"
+                >
+                  <i class="fas fa-book-open fa-3x text-info mb-3"></i>
+                  <h6>Gérer Cours</h6>
+                  <p class="text-muted small">
+                    Ajouter, modifier ou supprimer des cours
+                  </p>
+                </a>
+              </div>
+              <div class="col-md-3 mb-3">
+                <div
+                  class="quick-action-card"
+                  onclick="refreshStats()"
+                  style="--accent-color: #dc3545"
+                >
+                  <i class="fas fa-sync-alt fa-3x text-warning mb-3"></i>
+                  <h6>Actualiser Stats</h6>
+                  <p class="text-muted small">Mettre à jour les statistiques</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Activity and Charts -->
+            <div class="row">
+              <div class="col-md-8 mb-4">
+                <div class="recent-activity">
+                  <h5 class="mb-3">
+                    <i class="fas fa-clock me-2"></i>Activité Récente
+                  </h5>
+                  <div id="recentActivity">
+                    <div class="activity-item">
+                      <div class="activity-icon bg-primary text-white">
+                        <i class="fas fa-user-plus"></i>
+                      </div>
+                      <div>
+                        <small class="text-muted">Il y a 2 minutes</small>
+                        <br />
+                        <strong>Système initialisé</strong>
+                        <p class="mb-0 small">Dashboard prêt à utiliser</p>
+                      </div>
+                    </div>
+                    <div class="activity-item">
+                      <div class="activity-icon bg-success text-white">
+                        <i class="fas fa-database"></i>
+                      </div>
+                      <div>
+                        <small class="text-muted">Il y a 5 minutes</small>
+                        <br />
+                        <strong>Base de données synchronisée</strong>
+                        <p class="mb-0 small">Toutes les tables sont à jour</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-4">
+                <div class="chart-container">
+                  <h5 class="mb-3 text-center">
+                    <i class="fas fa-chart-pie me-2"></i>Répartition Étudiants
+                  </h5>
+                  <div class="progress-ring">
+                    <svg viewBox="0 0 120 120">
+                      <circle
+                        class="progress-bg"
+                        cx="60"
+                        cy="60"
+                        r="52"
+                      ></circle>
+                      <circle
+                        class="progress-bar"
+                        id="activeProgress"
+                        cx="60"
+                        cy="60"
+                        r="52"
+                        stroke="#28a745"
+                        stroke-dasharray="327"
+                        stroke-dashoffset="327"
+                      ></circle>
+                    </svg>
+                    <div
+                      class="position-absolute top-50 start-50 translate-middle text-center"
+                    >
+                      <div class="h4 mb-0" id="activePercentText">0%</div>
+                      <small class="text-muted">Actifs</small>
+                    </div>
+                  </div>
+                  <div class="row text-center mt-3">
+                    <div class="col-4">
+                      <div class="bg-success text-white rounded p-2 mb-2">
+                        <span id="activePercent">0%</span>
+                      </div>
+                      <small>Actifs</small>
+                    </div>
+                    <div class="col-4">
+                      <div class="bg-warning text-white rounded p-2 mb-2">
+                        <span id="pendingPercent">0%</span>
+                      </div>
+                      <small>En attente</small>
+                    </div>
+                    <div class="col-4">
+                      <div class="bg-danger text-white rounded p-2 mb-2">
+                        <span id="inactivePercent">0%</span>
+                      </div>
+                      <small>Inactifs</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE_URL = "http://localhost:3000/api";
+
+      
+      document.addEventListener("DOMContentLoaded", () => {
+        checkAdminAuth();
+        loadDashboardStats();
+
+        
+        const adminAuth = JSON.parse(localStorage.getItem("adminAuth") || "{}");
+        if (adminAuth.username) {
+          document.getElementById("adminName").textContent = adminAuth.username;
+        }
+      });
+
+      function checkAdminAuth() {
+        const adminAuth = localStorage.getItem("adminAuth");
+        if (!adminAuth) {
+          window.location.href = "/admin";
+          return;
+        }
+      }
+
+      async function loadDashboardStats() {
+        try {
+          const response = await fetch(`${API_BASE_URL}/admin/dashboard`);
+
+          if (response.status === 401) {
+            
+            localStorage.removeItem("adminAuth");
+            window.location.href = "/admin";
+            return;
+          }
+
+          if (response.ok) {
+            const stats = await response.json();
+            updateDashboardStats(stats);
+            updateRecentActivity(stats);
+          } else {
+            console.error("Failed to load dashboard stats");
+          }
+        } catch (error) {
+          console.error("Error loading dashboard stats:", error);
+        }
+      }
+
+      function updateDashboardStats(stats) {
+       
+        animateCounter("totalStudents", stats.totalStudents);
+        animateCounter("totalTeachers", stats.totalTeachers);
+        animateCounter("totalCourses", stats.totalCourses);
+        animateCounter("inactiveStudents", stats.inactiveStudents);
+
+        
+        document.getElementById(
+          "activeStudents"
+        ).textContent = `${stats.activeStudents} actifs`;
+        document.getElementById(
+          "pendingStudents"
+        ).textContent = `${stats.pendingStudents} en attente`;
+
+        
+        const total = stats.totalStudents || 1; 
+        const activePercent = Math.round((stats.activeStudents / total) * 100);
+        const pendingPercent = Math.round(
+          (stats.pendingStudents / total) * 100
+        );
+        const inactivePercent = Math.round(
+          (stats.inactiveStudents / total) * 100
+        );
+
+        document.getElementById(
+          "activePercent"
+        ).textContent = `${activePercent}%`;
+        document.getElementById(
+          "pendingPercent"
+        ).textContent = `${pendingPercent}%`;
+        document.getElementById(
+          "inactivePercent"
+        ).textContent = `${inactivePercent}%`;
+
+        
+        updateProgressRing(activePercent);
+      }
+
+      function animateCounter(elementId, targetValue) {
+        const element = document.getElementById(elementId);
+        const duration = 1500;
+        const start = 0;
+        const increment = targetValue / (duration / 16);
+        let current = start;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= targetValue) {
+            current = targetValue;
+            clearInterval(timer);
+          }
+          element.textContent = Math.floor(current);
+        }, 16);
+      }
+
+      function updateProgressRing(percentage) {
+        const circle = document.getElementById("activeProgress");
+        const radius = 52;
+        const circumference = 2 * Math.PI * radius;
+        const offset = circumference - (percentage / 100) * circumference;
+
+        circle.style.strokeDashoffset = offset;
+        document.getElementById(
+          "activePercentText"
+        ).textContent = `${percentage}%`;
+      }
+
+      function updateRecentActivity(stats) {
+        const activityContainer = document.getElementById("recentActivity");
+        const activities = [
+          {
+            icon: "fas fa-user-plus",
+            color: "bg-primary",
+            title: `${stats.totalStudents} étudiants inscrits`,
+            time: "Maintenant",
+            description: "Total des inscriptions étudiantes",
+          },
+          {
+            icon: "fas fa-chalkboard-teacher",
+            color: "bg-success",
+            title: `${stats.totalTeachers} enseignants actifs`,
+            time: "Maintenant",
+            description: "Équipe pédagogique disponible",
+          },
+          {
+            icon: "fas fa-book",
+            color: "bg-info",
+            title: `${stats.totalCourses} cours disponibles`,
+            time: "Maintenant",
+            description: "Catalogue de formations",
+          },
+        ];
+
+        activityContainer.innerHTML = activities
+          .map(
+            (activity) => `
+          <div class="activity-item">
+            <div class="activity-icon ${activity.color} text-white">
+              <i class="${activity.icon}"></i>
+            </div>
+            <div>
+              <small class="text-muted">${activity.time}</small>
+              <br />
+              <strong>${activity.title}</strong>
+              <p class="mb-0 small">${activity.description}</p>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      async function refreshStats() {
+        const refreshBtn = document.querySelector(
+          ".quick-action-card:last-child i"
+        );
+        refreshBtn.classList.add("fa-spin");
+
+        await loadDashboardStats();
+
+        setTimeout(() => {
+          refreshBtn.classList.remove("fa-spin");
+        }, 1000);
+      }
+
+      async function logout() {
+        try {
+          await fetch(`${API_BASE_URL}/admin/logout`, {
+            method: "POST",
+          });
+        } catch (error) {
+          console.error("Logout error:", error);
+        } finally {
+          localStorage.removeItem("adminAuth");
+          window.location.href = "/admin";
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nos Cours - FormationExpert</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      header {
+        background: linear-gradient(135deg, #0d1e6b 0%, #5d83c3 100%);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: #ffd700;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav a:hover,
+      nav a.active {
+        color: #ffd700;
+      }
+
+      .btn-admin {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .btn-admin:hover {
+        background: white;
+        color: #667eea;
+      }
+      main {
+        margin-top: 80px;
+      }
+
+      /* Filter Section */
+      .filter-section {
+        background: white;
+        padding: 2rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .filter-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      .filter-btn {
+        background: #f8f9fa;
+        border: 2px solid #dee2e6;
+        color: #495057;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        margin: 0.25rem;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-color: #667eea;
+        transform: translateY(-2px);
+      }
+
+      /* Course Cards */
+      .courses-section {
+        padding: 3rem 0;
+      }
+
+      .course-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+        overflow: hidden;
+        height: 100%;
+        border: none;
+      }
+
+      .course-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .course-image {
+        height: 200px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .course-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .course-image .placeholder-icon {
+        opacity: 0.7;
+      }
+
+      .course-body {
+        padding: 1.5rem;
+      }
+
+      .course-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        margin-bottom: 0.75rem;
+        color: #333;
+      }
+
+      .course-description {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .course-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .course-price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #28a745;
+      }
+
+      .course-category {
+        background: linear-gradient(135deg, #0e2072 0%, #6c89f2 100%);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .btn-enroll {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+        width: 100%;
+      }
+
+      .btn-enroll:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        color: white;
+      }
+
+      /* Search Bar */
+      .search-container {
+        max-width: 500px;
+        margin: 0 auto 2rem;
+      }
+
+      .search-input {
+        border-radius: 25px;
+        border: 2px solid #dee2e6;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+      }
+
+      .search-input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      }
+
+      /* Loading Animation */
+      .loading {
+        text-align: center;
+        padding: 3rem 0;
+      }
+
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #0f2cac;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 2s linear infinite;
+        margin: 0 auto 1rem;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      /* Footer */
+      footer {
+        background: #0a2061;
+        color: white;
+        padding: 3rem 0 1rem;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 1rem;
+        color: #ebebeb;
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-column a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column a:hover {
+        color: #e80505;
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #555;
+      }
+
+      
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+      
+      .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #666;
+      }
+
+      .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+
+      
+      .error-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #dc3545;
+      }
+
+      .error-state i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="nav-container">
+        <a href="index.html" class="logo">CLAS</a>
+        <nav>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="cours.html" class="active">Cours</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </nav>
+        <button class="btn-admin" onclick="goToAdmin()">
+          <i class="fas fa-user-shield me-2"></i>Admin
+        </button>
+      </div>
+    </header>
+    <main>
+      <!-- Filter Section -->
+      <div class="filter-section">
+        <div class="filter-container">
+          <!-- Search Bar -->
+          <div class="search-container">
+            <div class="input-group">
+              <input
+                type="text"
+                class="form-control search-input"
+                id="searchInput"
+                placeholder="Rechercher un cours..."
+              />
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                id="searchBtn"
+              >
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filters -->
+          <div class="text-center">
+            <h6 class="mb-3">Filtrer par catégorie:</h6>
+            <div id="categoryFilters">
+              <button class="filter-btn active" data-category="all">
+                <i class="fas fa-th me-2"></i>Tous les cours
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses Section -->
+      <div class="courses-section">
+        <div class="container">
+          <!-- Loading State -->
+          <div id="loadingState" class="loading">
+            <div class="spinner"></div>
+            <p>Chargement des cours...</p>
+          </div>
+
+          <!-- Courses Grid -->
+          <div id="coursesGrid" class="row" style="display: none">
+            <!-- Courses will be loaded here -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyState" class="empty-state" style="display: none">
+            <i class="fas fa-search"></i>
+            <h4>Aucun cours trouvé</h4>
+            <p>
+              Essayez de modifier vos critères de recherche ou de sélectionner
+              une autre catégorie.
+            </p>
+          </div>
+
+          <!-- Error State -->
+          <div id="errorState" class="error-state" style="display: none">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h4>Erreur de connexion</h4>
+            <p>
+              Impossible de charger les cours. Vérifiez que votre serveur
+              backend est en cours d'exécution sur localhost:3000
+            </p>
+            <button class="btn btn-primary mt-3" onclick="loadCourses()">
+              <i class="fas fa-redo me-2"></i>Réessayer
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>CLAS</h3>
+          <p>
+            Découvrez un univers d'opportunités avec Centre CLAS. Nous
+            transformons votre expérience éducative grâce à notre méthode unique
+            basée sur les projets, vous permettant d'acquérir des compétences
+            pratiques.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h3>Liens Rapides</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="cours.html">Cours</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <ul>
+            <li>
+              <i class="fas fa-map-marker-alt me-2"></i>Route de Teniour Km 5.5
+              - Teboulbi - Sfax
+            </li>
+            <li><i class="fas fa-envelope me-2"></i>centreclas@gmail.com</li>
+            <li><i class="fas fa-phone me-2"></i>+216 56011140</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; Tous droit réservés @ 21C'Digital</p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Configuration
+      const API_BASE_URL = "http://localhost:3000/api";
+      let allCourses = [];
+      let filteredCourses = [];
+      let currentCategory = "all";
+      let currentSearch = "";
+
+      // Initialize page
+      document.addEventListener("DOMContentLoaded", () => {
+        loadCourses();
+        setupEventListeners();
+      });
+
+      function setupEventListeners() {
+        // Search functionality
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.getElementById("searchBtn");
+
+        searchInput.addEventListener("input", debounce(handleSearch, 300));
+        searchBtn.addEventListener("click", handleSearch);
+        searchInput.addEventListener("keypress", (e) => {
+          if (e.key === "Enter") {
+            handleSearch();
+          }
+        });
+      }
+
+      async function loadCourses() {
+        try {
+          showLoading();
+
+          const response = await fetch(`${API_BASE_URL}/courses`, {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            mode: "cors",
+          });
+
+          if (response.ok) {
+            allCourses = await response.json();
+            console.log("Courses loaded:", allCourses.length);
+
+            setupCategoryFilters();
+            filterCourses();
+            hideLoading();
+          } else {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+          }
+        } catch (error) {
+          console.error("Error loading courses:", error);
+          hideLoading();
+          showErrorState();
+        }
+      }
+
+      function setupCategoryFilters() {
+        const categoryFilters = document.getElementById("categoryFilters");
+        const categories = [
+          ...new Set(allCourses.map((course) => course.category)),
+        ].filter(Boolean);
+
+        const allButton = categoryFilters.querySelector(
+          '[data-category="all"]'
+        );
+        categoryFilters.innerHTML = "";
+        categoryFilters.appendChild(allButton);
+
+        categories.forEach((category) => {
+          const button = document.createElement("button");
+          button.className = "filter-btn";
+          button.setAttribute("data-category", category);
+          button.innerHTML = `<i class="fas fa-tag me-2"></i>${category}`;
+          button.addEventListener("click", () =>
+            handleCategoryFilter(category)
+          );
+          categoryFilters.appendChild(button);
+        });
+
+        allButton.addEventListener("click", () => handleCategoryFilter("all"));
+      }
+
+      function handleCategoryFilter(category) {
+        currentCategory = category;
+
+        // Update active button
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        document
+          .querySelector(`[data-category="${category}"]`)
+          .classList.add("active");
+
+        filterCourses();
+      }
+
+      function handleSearch() {
+        currentSearch = document
+          .getElementById("searchInput")
+          .value.toLowerCase()
+          .trim();
+        filterCourses();
+      }
+
+      function filterCourses() {
+        filteredCourses = allCourses.filter((course) => {
+          const matchesCategory =
+            currentCategory === "all" || course.category === currentCategory;
+          const matchesSearch =
+            !currentSearch ||
+            course.name.toLowerCase().includes(currentSearch) ||
+            course.description.toLowerCase().includes(currentSearch) ||
+            course.category.toLowerCase().includes(currentSearch);
+
+          return matchesCategory && matchesSearch;
+        });
+
+        renderCourses();
+      }
+
+      function getImagePath(course) {
+        if (!course.picture || course.picture === "null") {
+          return null;
+        }
+
+        const possiblePaths = [
+          `http://localhost:3000/api/images/${course.picture}`,
+          `http://localhost:3000/uploads/${course.picture}`,
+          `http://localhost:3000/static/${course.picture}`,
+          `/api/images/${course.picture}`,
+          `/uploads/${course.picture}`,
+        ];
+
+        return possiblePaths;
+      }
+
+      function handleImageError(imgElement, course) {
+        const paths = getImagePath(course);
+        if (!paths) return;
+
+        let currentIndex = parseInt(
+          imgElement.getAttribute("data-path-index") || "0"
+        );
+        currentIndex++;
+
+        if (currentIndex < paths.length) {
+          console.log(
+            `Trying fallback path ${currentIndex + 1}:`,
+            paths[currentIndex]
+          );
+          imgElement.setAttribute("data-path-index", currentIndex);
+          imgElement.src = paths[currentIndex];
+        } else {
+          console.log("All image paths failed for:", course.picture);
+
+          imgElement.style.display = "none";
+          const placeholder = document.createElement("i");
+          placeholder.className = "fas fa-book placeholder-icon";
+          imgElement.parentElement.appendChild(placeholder);
+        }
+      }
+
+      function renderCourses() {
+        const coursesGrid = document.getElementById("coursesGrid");
+        const emptyState = document.getElementById("emptyState");
+
+        if (filteredCourses.length === 0) {
+          coursesGrid.style.display = "none";
+          emptyState.style.display = "block";
+          return;
+        }
+
+        emptyState.style.display = "none";
+        coursesGrid.style.display = "flex";
+
+        coursesGrid.innerHTML = filteredCourses
+          .map((course) => {
+            const imagePaths = getImagePath(course);
+            let imageHtml;
+
+            if (imagePaths) {
+              const primaryPath = imagePaths[0];
+              imageHtml = `<img src="${primaryPath}" 
+                              alt="${course.name}" 
+                              data-path-index="0"
+                              onerror="handleImageError(this, ${JSON.stringify(
+                                course
+                              ).replace(/"/g, "&quot;")})">`;
+            } else {
+              imageHtml = `<i class="fas fa-book placeholder-icon"></i>`;
+            }
+
+            return `
+              <div class="col-lg-4 col-md-6 mb-4">
+                  <div class="card course-card">
+                      <div class="course-image">
+                          ${imageHtml}
+                      </div>
+                      <div class="course-body">
+                          <h5 class="course-title">${course.name}</h5>
+                          <p class="course-description">${
+                            course.description || "Description non disponible"
+                          }</p>
+                          <div class="course-meta">
+                              <span class="course-price">${parseFloat(
+                                course.price
+                              ).toFixed(2)} DT
+                              </span>
+                              <span class="course-category">${
+                                course.category
+                              }</span>
+                          </div>
+                          <button class="btn btn-enroll" onclick="enrollCourse(${
+                            course.id
+                          })">
+                              <i class="fas fa-play me-2"></i>S'inscrire au cours
+                          </button>
+                      </div>
+                  </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function enrollCourse(courseId) {
+        alert(
+          `Inscription au cours ${courseId} - Fonctionnalité à implémenter`
+        );
+      }
+
+      function goToAdmin() {
+        window.location.href = "http://localhost:3000/admin";
+      }
+
+      function showLoading() {
+        document.getElementById("loadingState").style.display = "block";
+        document.getElementById("coursesGrid").style.display = "none";
+        document.getElementById("emptyState").style.display = "none";
+        document.getElementById("errorState").style.display = "none";
+      }
+
+      function hideLoading() {
+        document.getElementById("loadingState").style.display = "none";
+      }
+
+      function showEmptyState() {
+        document.getElementById("emptyState").style.display = "block";
+        document.getElementById("coursesGrid").style.display = "none";
+        document.getElementById("errorState").style.display = "none";
+      }
+
+      function showErrorState() {
+        document.getElementById("errorState").style.display = "block";
+        document.getElementById("coursesGrid").style.display = "none";
+        document.getElementById("emptyState").style.display = "none";
+      }
+
+      // Debounce function for search
+      function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+        };
+      }
+
+      // Debug function to test image paths
+      window.testImagePaths = function (filename) {
+        console.log("Testing image paths for:", filename);
+
+        const testPaths = [
+          `http://localhost:3000/api/images/${filename}`,
+          `http://localhost:3000/uploads/${filename}`,
+          `http://localhost:3000/static/${filename}`,
+          `/api/images/${filename}`,
+          `/uploads/${filename}`,
+        ];
+
+        testPaths.forEach((path, index) => {
+          const img = new Image();
+          img.onload = function () {
+            console.log(` SUCCESS - Path ${index + 1}: ${path}`);
+          };
+          img.onerror = function () {
+            console.log(` FAILED - Path ${index + 1}: ${path}`);
+          };
+          img.src = path;
+        });
+      };
+
+      window.handleImageError = handleImageError;
+    </script>
+  </body>
+</html>
